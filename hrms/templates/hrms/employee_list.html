@@ -1,0 +1,67 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Employees - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-sm">Dashboard</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Employee List</h2>
+            <form method="GET" class="search-form">
+                <input type="text" name="search" value="{{ search_query }}" placeholder="Search employees..." class="form-control">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Email</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in employees %}
+                        <tr>
+                            <td>{{ emp.employee_id }}</td>
+                            <td>{{ emp.email }}</td>
+                            <td>{{ emp.profile.full_name|default:"Not set" }}</td>
+                            <td>{{ emp.profile.department|default:"-" }}</td>
+                            <td>{{ emp.profile.designation|default:"-" }}</td>
+                            <td>
+                                <a href="{% url 'profile_view_with_id' emp.id %}" class="btn btn-sm">Profile</a>
+                                <a href="{% url 'attendance_list' emp.id %}" class="btn btn-sm">Attendance</a>
+                                <a href="{% url 'leave_list' emp.id %}" class="btn btn-sm">Leaves</a>
+                                <a href="{% url 'payroll_list' emp.id %}" class="btn btn-sm">Payroll</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No employees found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

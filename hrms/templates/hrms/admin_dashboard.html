@@ -1,0 +1,136 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <span>Welcome, {{ user.email }} (Admin)</span>
+                <a href="{% url 'employee_list' %}" class="btn btn-sm">Employees</a>
+                <a href="{% url 'create_employee' %}" class="btn btn-sm btn-primary">Create Employee</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="dashboard-cards">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h3>{{ total_employees }}</h3>
+                    <p>Total Employees</p>
+                </div>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h3>{{ today_present }}</h3>
+                    <p>Present Today</p>
+                </div>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h3>{{ today_absent }}</h3>
+                    <p>Absent Today</p>
+                </div>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h3>{{ today_on_leave }}</h3>
+                    <p>On Leave Today</p>
+                </div>
+            </div>
+
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h3>${{ monthly_payroll|floatformat:2 }}</h3>
+                    <p>Monthly Payroll</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-sections">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Pending Leave Requests</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Days</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for leave in pending_leaves %}
+                            <tr>
+                                <td>{{ leave.employee.employee_id }}</td>
+                                <td>{{ leave.get_leave_type_display }}</td>
+                                <td>{{ leave.start_date }}</td>
+                                <td>{{ leave.end_date }}</td>
+                                <td>{{ leave.days }}</td>
+                                <td>
+                                    <a href="{% url 'leave_approve' leave.id %}" class="btn btn-sm btn-success">Approve</a>
+                                    <a href="{% url 'leave_reject' leave.id %}" class="btn btn-sm btn-danger">Reject</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No pending leave requests</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Employees</h3>
+                    <a href="{% url 'employee_list' %}" class="btn btn-sm">View All</a>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for emp in recent_employees %}
+                            <tr>
+                                <td>{{ emp.employee_id }}</td>
+                                <td>{{ emp.email }}</td>
+                                <td>{{ emp.date_joined|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'profile_view_with_id' emp.id %}" class="btn btn-sm">View Profile</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">No employees</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

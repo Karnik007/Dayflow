@@ -1,0 +1,158 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Employee Dashboard - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <span>Welcome, {{ user.email }}</span>
+                <a href="{% url 'profile_view' %}" class="btn btn-sm">Profile</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="card-body">
+                    {% if today_attendance %}
+                        {% if today_attendance.check_in and not today_attendance.check_out %}
+                            <a href="{% url 'attendance_checkout' %}" class="btn btn-primary btn-block">Check Out</a>
+                        {% elif today_attendance.check_in and today_attendance.check_out %}
+                            <p class="text-muted">Already checked out today</p>
+                        {% else %}
+                            <a href="{% url 'attendance_checkin' %}" class="btn btn-primary btn-block">Check In</a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'attendance_checkin' %}" class="btn btn-primary btn-block">Check In</a>
+                    {% endif %}
+                    <a href="{% url 'leave_create' %}" class="btn btn-secondary btn-block">Apply Leave</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Today's Status</h3>
+                </div>
+                <div class="card-body">
+                    {% if today_attendance %}
+                        <p><strong>Status:</strong> <span class="badge badge-{{ today_attendance.status }}">{{ today_attendance.get_status_display }}</span></p>
+                        {% if today_attendance.check_in %}
+                            <p><strong>Check In:</strong> {{ today_attendance.check_in }}</p>
+                        {% endif %}
+                        {% if today_attendance.check_out %}
+                            <p><strong>Check Out:</strong> {{ today_attendance.check_out }}</p>
+                        {% endif %}
+                    {% else %}
+                        <p class="text-muted">No attendance recorded for today</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Leave Statistics</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Total Requests:</strong> {{ total_leaves }}</p>
+                    <p><strong>Approved:</strong> {{ approved_leaves }}</p>
+                    <p><strong>Pending:</strong> {{ pending_leaves_count }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Payroll</h3>
+                </div>
+                <div class="card-body">
+                    {% if recent_payroll %}
+                        <p><strong>Month:</strong> {{ recent_payroll.month }}/{{ recent_payroll.year }}</p>
+                        <p><strong>Net Salary:</strong> ${{ recent_payroll.net_salary }}</p>
+                    {% else %}
+                        <p class="text-muted">No payroll records</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-sections">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Attendance</h3>
+                    <a href="{% url 'attendance_list' %}" class="btn btn-sm">View All</a>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for attendance in recent_attendances %}
+                            <tr>
+                                <td>{{ attendance.date }}</td>
+                                <td><span class="badge badge-{{ attendance.status }}">{{ attendance.get_status_display }}</span></td>
+                                <td>{{ attendance.check_in|default:"-" }}</td>
+                                <td>{{ attendance.check_out|default:"-" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">No attendance records</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Pending Leave Requests</h3>
+                    <a href="{% url 'leave_list' %}" class="btn btn-sm">View All</a>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for leave in pending_leaves %}
+                            <tr>
+                                <td>{{ leave.get_leave_type_display }}</td>
+                                <td>{{ leave.start_date }}</td>
+                                <td>{{ leave.end_date }}</td>
+                                <td>{{ leave.days }}</td>
+                                <td><span class="badge badge-{{ leave.status }}">{{ leave.get_status_display }}</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No pending leave requests</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

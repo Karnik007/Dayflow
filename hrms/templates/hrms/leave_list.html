@@ -1,0 +1,68 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Leave Requests - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'dashboard' %}" class="btn btn-sm">Dashboard</a>
+                {% if not user.is_admin_hr %}
+                <a href="{% url 'leave_create' %}" class="btn btn-sm btn-primary">Apply Leave</a>
+                {% endif %}
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Leave Requests</h2>
+            <p>{{ view_user.employee_id }} - {{ view_user.email }}</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Days</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            {% if user.is_admin_hr %}
+                            <th>Admin Comment</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leave in leaves %}
+                        <tr>
+                            <td>{{ leave.get_leave_type_display }}</td>
+                            <td>{{ leave.start_date }}</td>
+                            <td>{{ leave.end_date }}</td>
+                            <td>{{ leave.days }}</td>
+                            <td><span class="badge badge-{{ leave.status }}">{{ leave.get_status_display }}</span></td>
+                            <td>{{ leave.remarks|default:"-" }}</td>
+                            {% if user.is_admin_hr %}
+                            <td>{{ leave.admin_comment|default:"-" }}</td>
+                            {% endif %}
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="{% if user.is_admin_hr %}7{% else %}6{% endif %}" class="text-center text-muted">No leave requests found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

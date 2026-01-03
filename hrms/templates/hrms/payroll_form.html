@@ -1,0 +1,145 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Add Payroll - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'payroll_list' view_user.id %}" class="btn btn-sm">Back</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>{% if payroll %}Edit{% else %}Add{% endif %} Payroll</h2>
+            <p>{{ view_user.employee_id }} - {{ view_user.email }}</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    {% if payroll %}
+                    <input type="hidden" name="payroll_id" value="{{ payroll.id }}">
+                    {% endif %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.month.id_for_label }}">Month</label>
+                            {{ form.month }}
+                            {% if form.month.errors %}
+                                <div class="error-text">{{ form.month.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.year.id_for_label }}">Year</label>
+                            {{ form.year }}
+                            {% if form.year.errors %}
+                                <div class="error-text">{{ form.year.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.basic_salary.id_for_label }}">Basic Salary</label>
+                        {{ form.basic_salary }}
+                        {% if form.basic_salary.errors %}
+                            <div class="error-text">{{ form.basic_salary.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">{{ form.basic_salary.help_text }}</small>
+                    </div>
+
+                    <h4>Allowances</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.hra.id_for_label }}">HRA (House Rent Allowance)</label>
+                            {{ form.hra }}
+                            {% if form.hra.errors %}
+                                <div class="error-text">{{ form.hra.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.medical_allowance.id_for_label }}">Medical Allowance</label>
+                            {{ form.medical_allowance }}
+                            {% if form.medical_allowance.errors %}
+                                <div class="error-text">{{ form.medical_allowance.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.conveyance_allowance.id_for_label }}">Conveyance Allowance</label>
+                            {{ form.conveyance_allowance }}
+                            {% if form.conveyance_allowance.errors %}
+                                <div class="error-text">{{ form.conveyance_allowance.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.bonus.id_for_label }}">Bonus</label>
+                            {{ form.bonus }}
+                            {% if form.bonus.errors %}
+                                <div class="error-text">{{ form.bonus.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <h4>Deductions</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.gratuity.id_for_label }}">Gratuity</label>
+                            {{ form.gratuity }}
+                            {% if form.gratuity.errors %}
+                                <div class="error-text">{{ form.gratuity.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.other_deductions.id_for_label }}">Other Deductions</label>
+                            {{ form.other_deductions }}
+                            {% if form.other_deductions.errors %}
+                                <div class="error-text">{{ form.other_deductions.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.payment_date.id_for_label }}">Payment Date</label>
+                        {{ form.payment_date }}
+                        {% if form.payment_date.errors %}
+                            <div class="error-text">{{ form.payment_date.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.remarks.id_for_label }}">Remarks</label>
+                        {{ form.remarks }}
+                        {% if form.remarks.errors %}
+                            <div class="error-text">{{ form.remarks.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-box">
+                        <p><strong>Automatic Calculations:</strong></p>
+                        <ul>
+                            <li>PF = 12% of Basic Salary</li>
+                            <li>ESI = 0.75% of Gross Salary</li>
+                            <li>Gross Salary = Basic + HRA + Medical + Conveyance + Bonus</li>
+                            <li>Total Deductions = PF + ESI + Gratuity + Other Deductions</li>
+                            <li>Net Salary = Gross Salary - Total Deductions</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Payroll</button>
+                    <a href="{% url 'payroll_list' view_user.id %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

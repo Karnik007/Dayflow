@@ -1,0 +1,109 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Payroll Details - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'payroll_list' view_user.id %}" class="btn btn-sm">Back</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Payroll Details</h2>
+            <p>{{ view_user.employee_id }} - {{ view_user.email }} - {{ payroll.month }}/{{ payroll.year }}</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Salary Breakdown</h3>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <strong>Monthly Wage:</strong> ${{ payroll.monthly_wage|default:payroll.net_salary }}
+                    </div>
+                    <div class="form-group">
+                        <strong>Yearly Wage:</strong> ${{ payroll.yearly_wage|default:"N/A" }}
+                    </div>
+                    <div class="form-group">
+                        <strong>Hourly Wage:</strong> ${{ payroll.hourly_wage|default:"N/A" }}
+                    </div>
+                </div>
+
+                <h4>Earnings</h4>
+                <table class="table">
+                    <tr>
+                        <td>Basic Salary</td>
+                        <td class="text-right">${{ payroll.basic_salary }}</td>
+                    </tr>
+                    <tr>
+                        <td>HRA (House Rent Allowance)</td>
+                        <td class="text-right">${{ payroll.hra }}</td>
+                    </tr>
+                    <tr>
+                        <td>Medical Allowance</td>
+                        <td class="text-right">${{ payroll.medical_allowance }}</td>
+                    </tr>
+                    <tr>
+                        <td>Conveyance Allowance</td>
+                        <td class="text-right">${{ payroll.conveyance_allowance }}</td>
+                    </tr>
+                    <tr>
+                        <td>Bonus</td>
+                        <td class="text-right">${{ payroll.bonus }}</td>
+                    </tr>
+                    <tr class="table-success">
+                        <td><strong>Gross Salary</strong></td>
+                        <td class="text-right"><strong>${{ payroll.gross_salary }}</strong></td>
+                    </tr>
+                </table>
+
+                <h4>Deductions</h4>
+                <table class="table">
+                    <tr>
+                        <td>PF (12% of Basic)</td>
+                        <td class="text-right">${{ payroll.pf }}</td>
+                    </tr>
+                    <tr>
+                        <td>ESI (0.75% of Gross)</td>
+                        <td class="text-right">${{ payroll.esi }}</td>
+                    </tr>
+                    <tr>
+                        <td>Gratuity</td>
+                        <td class="text-right">${{ payroll.gratuity }}</td>
+                    </tr>
+                    <tr>
+                        <td>Other Deductions</td>
+                        <td class="text-right">${{ payroll.other_deductions }}</td>
+                    </tr>
+                    <tr class="table-danger">
+                        <td><strong>Total Deductions</strong></td>
+                        <td class="text-right"><strong>${{ payroll.total_deductions }}</strong></td>
+                    </tr>
+                </table>
+
+                <div class="info-box" style="background-color: #e7f3ff; border-left-color: var(--primary-color);">
+                    <h4 style="color: var(--primary-color);">Net Salary</h4>
+                    <p style="font-size: 24px; font-weight: bold; color: var(--primary-color);">${{ payroll.net_salary }}</p>
+                </div>
+
+                {% if payroll.payment_date %}
+                <p><strong>Payment Date:</strong> {{ payroll.payment_date }}</p>
+                {% endif %}
+                {% if payroll.remarks %}
+                <p><strong>Remarks:</strong> {{ payroll.remarks }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

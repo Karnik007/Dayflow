@@ -1,0 +1,77 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Add Attendance - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'attendance_list' view_user.id %}" class="btn btn-sm">Back</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Add Attendance</h2>
+            <p>{{ view_user.employee_id }} - {{ view_user.email }}</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ form.date.id_for_label }}">Date</label>
+                        {{ form.date }}
+                        {% if form.date.errors %}
+                            <div class="error-text">{{ form.date.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.check_in.id_for_label }}">Check In</label>
+                            {{ form.check_in }}
+                            {% if form.check_in.errors %}
+                                <div class="error-text">{{ form.check_in.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.check_out.id_for_label }}">Check Out</label>
+                            {{ form.check_out }}
+                            {% if form.check_out.errors %}
+                                <div class="error-text">{{ form.check_out.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.status.id_for_label }}">Status</label>
+                        {{ form.status }}
+                        {% if form.status.errors %}
+                            <div class="error-text">{{ form.status.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.remarks.id_for_label }}">Remarks</label>
+                        {{ form.remarks }}
+                        {% if form.remarks.errors %}
+                            <div class="error-text">{{ form.remarks.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Attendance</button>
+                    <a href="{% url 'attendance_list' view_user.id %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

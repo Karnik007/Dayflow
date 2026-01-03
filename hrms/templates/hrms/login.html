@@ -1,0 +1,36 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Login - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="brand-title">DAYFLOW</h1>
+            <p class="brand-tagline">Every workday, perfectly aligned.</p>
+        </div>
+        
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="login_id">Login ID / Email</label>
+                <input type="text" id="login_id" name="login_id" class="form-control" placeholder="Enter Login ID or Email" required>
+                <small class="text-muted">Use your Employee ID or Email to login</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p class="text-muted">Contact HR/Admin to create your account</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

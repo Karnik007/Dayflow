@@ -1,0 +1,161 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Profile - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'dashboard' %}" class="btn btn-sm">Dashboard</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Employee Profile</h2>
+            <p>{{ profile_user.employee_id }} - {{ profile_user.email }}</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Profile Information</h3>
+            </div>
+            <div class="card-body">
+                {% if can_edit %}
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <div class="error-text">{{ form.first_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                                <div class="error-text">{{ form.last_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.phone.id_for_label }}">Phone</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <div class="error-text">{{ form.phone.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth</label>
+                            {{ form.date_of_birth }}
+                            {% if form.date_of_birth.errors %}
+                                <div class="error-text">{{ form.date_of_birth.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.address.id_for_label }}">Address</label>
+                        {{ form.address }}
+                        {% if form.address.errors %}
+                            <div class="error-text">{{ form.address.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    {% if user.is_admin_hr %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.department.id_for_label }}">Department</label>
+                            {{ form.department }}
+                            {% if form.department.errors %}
+                                <div class="error-text">{{ form.department.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.designation.id_for_label }}">Designation</label>
+                            {{ form.designation }}
+                            {% if form.designation.errors %}
+                                <div class="error-text">{{ form.designation.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.job_title.id_for_label }}">Job Title</label>
+                            {{ form.job_title }}
+                            {% if form.job_title.errors %}
+                                <div class="error-text">{{ form.job_title.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.date_of_joining.id_for_label }}">Date of Joining</label>
+                            {{ form.date_of_joining }}
+                            {% if form.date_of_joining.errors %}
+                                <div class="error-text">{{ form.date_of_joining.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="info-box">
+                        <p><strong>Department:</strong> {{ profile.department|default:"Not set" }}</p>
+                        <p><strong>Designation:</strong> {{ profile.designation|default:"Not set" }}</p>
+                        <p><strong>Job Title:</strong> {{ profile.job_title|default:"Not set" }}</p>
+                        <p><strong>Date of Joining:</strong> {{ profile.date_of_joining|default:"Not set" }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.emergency_contact.id_for_label }}">Emergency Contact</label>
+                            {{ form.emergency_contact }}
+                            {% if form.emergency_contact.errors %}
+                                <div class="error-text">{{ form.emergency_contact.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.emergency_phone.id_for_label }}">Emergency Phone</label>
+                            {{ form.emergency_phone }}
+                            {% if form.emergency_phone.errors %}
+                                <div class="error-text">{{ form.emergency_phone.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.profile_picture.id_for_label }}">Profile Picture</label>
+                        {{ form.profile_picture }}
+                        {% if form.profile_picture.errors %}
+                            <div class="error-text">{{ form.profile_picture.errors }}</div>
+                        {% endif %}
+                        {% if profile.profile_picture %}
+                            <p class="text-muted">Current: <a href="{{ profile.profile_picture.url }}" target="_blank">View</a></p>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+                {% else %}
+                <div class="info-box">
+                    <p><strong>Name:</strong> {{ profile.full_name|default:"Not set" }}</p>
+                    <p><strong>Phone:</strong> {{ profile.phone|default:"Not set" }}</p>
+                    <p><strong>Address:</strong> {{ profile.address|default:"Not set" }}</p>
+                    <p><strong>Department:</strong> {{ profile.department|default:"Not set" }}</p>
+                    <p><strong>Designation:</strong> {{ profile.designation|default:"Not set" }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

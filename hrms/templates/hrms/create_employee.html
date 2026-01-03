@@ -1,0 +1,102 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Create Employee - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'employee_list' %}" class="btn btn-sm">Back to Employees</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Create New Employee</h2>
+            <p>Employee ID and password will be auto-generated</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ form.company.id_for_label }}">Company</label>
+                        {{ form.company }}
+                        {% if form.company.errors %}
+                            <div class="error-text">{{ form.company.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">{{ form.company.help_text }}</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                                <div class="error-text">{{ form.first_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                                <div class="error-text">{{ form.last_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="error-text">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.phone.id_for_label }}">Phone</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <div class="error-text">{{ form.phone.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.date_of_joining.id_for_label }}">Date of Joining</label>
+                            {{ form.date_of_joining }}
+                            {% if form.date_of_joining.errors %}
+                                <div class="error-text">{{ form.date_of_joining.errors }}</div>
+                            {% endif %}
+                            <small class="text-muted">{{ form.date_of_joining.help_text }}</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.role.id_for_label }}">Role</label>
+                        {{ form.role }}
+                        {% if form.role.errors %}
+                            <div class="error-text">{{ form.role.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="info-box">
+                        <p><strong>Note:</strong> Employee ID will be auto-generated in format: (Company Code)(First 2 letters of first name + last name)(Year)(Serial number)</p>
+                        <p>Example: OIJODO20220001</p>
+                        <p>Password will be auto-generated and displayed after creation.</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Employee</button>
+                    <a href="{% url 'employee_list' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

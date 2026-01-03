@@ -1,0 +1,49 @@
+{% extends 'hrms/base.html' %}
+{% load static %}
+
+{% block title %}Reject Leave - DAYFLOW{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>DAYFLOW</h1>
+            <div class="user-menu">
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-sm">Back</a>
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-content">
+        <div class="page-header">
+            <h2>Reject Leave Request</h2>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="info-box">
+                    <p><strong>Employee:</strong> {{ leave.employee.employee_id }} - {{ leave.employee.email }}</p>
+                    <p><strong>Leave Type:</strong> {{ leave.get_leave_type_display }}</p>
+                    <p><strong>Start Date:</strong> {{ leave.start_date }}</p>
+                    <p><strong>End Date:</strong> {{ leave.end_date }}</p>
+                    <p><strong>Days:</strong> {{ leave.days }}</p>
+                    <p><strong>Remarks:</strong> {{ leave.remarks|default:"None" }}</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="admin_comment">Rejection Reason (Required)</label>
+                        <textarea name="admin_comment" id="admin_comment" class="form-control" rows="3" placeholder="Please provide a reason for rejection..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger">Reject Leave</button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
